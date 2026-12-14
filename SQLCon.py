@@ -65,7 +65,7 @@ def f_newPatient(curp,nombre,apellidoP,apellidoM,email,numTel,contrasena):
 def f_newConsultorio():
     newcon=f_conRemote()
     cursor=newcon.cursor()
-    sql="""INSERT INTO consultorios(id) VALUES(NULL)"""
+    sql="""INSERT INTO consultorios(NumConsultorio) VALUES(NULL)"""
     cursor.execute(sql)
     newcon.commit()
     cursor.close()
@@ -74,7 +74,7 @@ def f_newConsultorio():
 def f_addMotivo(motive):
     newcon=f_conRemote()
     cursor=newcon.cursor()
-    sql="""INSERT INTO motivos(Motivo) VALUES(%s)"""
+    sql="""INSERT INTO motivos(idMotivo,Motivo) VALUES(NULL,%s)"""
     valores=(motive)
     cursor.execute(sql,valores)
     newcon.commit()
@@ -84,7 +84,7 @@ def f_addMotivo(motive):
 def f_addEquip(numConsultorio,idMotivo):
     newcon=f_conRemote()
     cursor=newcon.cursor()
-    sql="""INSERT INTO equipamento(numConsultorio,idMotivo) VALUES(%s,%s)"""
+    sql="""INSERT INTO equipamiento(idEqCon,numConsultorio,idMotivo) VALUES(NULL,%s,%s)"""
     valores=(numConsultorio,idMotivo)
     cursor.execute(sql,valores)
     newcon.commit()
