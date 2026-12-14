@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <head>
+         <meta charset="UTF-8">
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1.0">
+        <title>Inicio BienDental</title>
+        <link rel="stylesheet"
+              href="{{url_for('static',filename='css/style.css')}}">
+    </head>
+    <body>
+        <div class="loginsquare">
+            <form action="/trylogin" method="POST">
+                <p>Iniciar sesion</p>
+                <input type="text" placeholder="Correo o numero de telefono" class="numocel" name="identif">
+                <input type="text" placeholder="Contrasena" class="password" name="passkey">
+                <button type="submit" class="insesion">Iniciar sesion</button>
+            </form>
+        </div>
+    </body>
+</html>

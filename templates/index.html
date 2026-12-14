@@ -11,8 +11,12 @@
     <body>
         <div class="mainbar">
             <h1>BienDental</h1>
+            {%  if session  %}
+                <h2>{{session}}</h2>
+            {%  else    %}
             <a href="/signup.html" class="signup">Crear cuenta</a>
             <a href="/login.html" class="login">Iniciar sesion</a>
+            {%  endif    %}
         </div>
         <div class="mainscreen">
             <div class="makeappointment">

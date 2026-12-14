@@ -131,3 +131,26 @@ def f_addReporte(idOpinion,notas):
     cursor.close()
     newcon.close()
 
+def f_checkusermail(email):
+    newcon=f_conRemote()
+    cursor=newcon.cursor()
+    sql="""SELECT idUsuario,Email FROM usuarios WHERE Email=%s"""
+    values=(email)
+    cursor.execute(sql,values)
+    if len(cursor.fetchone[1])==0:
+        cursor.close()
+        newcon.close()
+        return False
+    else:
+        uid=cursor.fetchone[0]
+        sql="""SELECT Nombre FROM pacientes WHERE idUsuario=%s"""
+        values(uid)
+        cursor.execute(sql,values)
+        nombre=cursor.fetchone[0]
+        cursor.close()
+        newcon.close()
+        return [True,nombre]
+    
+
+
+def f_checkusernum(cell):
