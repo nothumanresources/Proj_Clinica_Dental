@@ -7,6 +7,14 @@ app = Flask(__name__)
 def inicio():
     return render_template("index.html")
 
+@app.route("/signup")
+def nuevasesion():
+    return render_template("signup.html")
+
+@app.route("/login")
+def cargarsesion():
+    return render_template("login.html")
+
 @app.route("/trylogin",methods=["POST"])
 def revisar_Usuario():
     userid=request.form["numocel"]
