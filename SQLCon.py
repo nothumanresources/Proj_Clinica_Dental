@@ -56,7 +56,78 @@ def f_newPatient(curp,nombre,apellidoP,apellidoM,email,numTel,contrasena):
     cursor.execute(sql,valores)
     uid=cursor.fetchone()[0]
     sql="""INSERT INTO pacientes(Curp,Nombre,ApellidoP,ApellidoM,idUsuario) VALUES(%s,%s,%s,%s,%s)"""
+    valores=(curp,nombre,apellidoP,apellidoM,uid)
     cursor.execute(sql,valores)
     newcon.commit()
     cursor.close()
     newcon.close()
+
+def f_newConsultorio():
+    newcon=f_conRemote()
+    cursor=newcon.cursor()
+    sql="""INSERT INTO consultorios(id) VALUES(NULL)"""
+    cursor.execute(sql)
+    newcon.commit()
+    cursor.close()
+    newcon.close()
+
+def f_addMotivo(motive):
+    newcon=f_conRemote()
+    cursor=newcon.cursor()
+    sql="""INSERT INTO motivos(Motivo) VALUES(%s)"""
+    valores=(motive)
+    cursor.execute(sql,valores)
+    newcon.commit()
+    cursor.close()
+    newcon.close()
+
+def f_addEquip(numConsultorio,idMotivo):
+    newcon=f_conRemote()
+    cursor=newcon.cursor()
+    sql="""INSERT INTO equipamento(numConsultorio,idMotivo) VALUES(%s,%s)"""
+    valores=(numConsultorio,idMotivo)
+    cursor.execute(sql,valores)
+    newcon.commit()
+    cursor.close()
+    newcon.close()
+
+def f_addCita(fechaHora,curp,cedula,numConsultorio,idMotivo):
+    newcon=f_conRemote()
+    cursor=newcon.cursor()
+    sql="""INSERT INTO Citas(fechaHora,Curp,Cedula,numConsultorio,idMotivo) VALUES (%s,%s,%s,%s,%s)"""
+    valores=(fechaHora,curp,cedula,numConsultorio,idMotivo)
+    cursor.execute(sql,valores)
+    newcon.commit()
+    cursor.close()
+    newcon.close()
+
+def f_addAtencion(idCita,diagnostico,tratamiento):
+    newcon=f_conRemote()
+    cursor=newcon.cursor()
+    sql="""INSERT INTO Atencion(idCita,diagnostico,tratamiento) VALUES (%s,%s,%s)"""
+    valores=(idCita,diagnostico,tratamiento)
+    cursor.execute(sql,valores)
+    newcon.commit()
+    cursor.close()
+    newcon.close()
+
+def f_addOpinion(idAtencion,curp,cedula,satisfaccion):
+    newcon=f_conRemote()
+    cursor=newcon.cursor()
+    sql="""INSERT INTO opinion(idAtencion,Curp,Cedula,Satisfaccion) VALUES (%s,%s,%s,%s)"""
+    valores=(idAtencion,curp,cedula,satisfaccion)
+    cursor.execute(sql,valores)
+    newcon.commit()
+    cursor.close()
+    newcon.close()
+
+def f_addReporte(idOpinion,notas):
+    newcon=f_conRemote()
+    cursor=newcon.cursor()
+    sql="""INSERT INTO reportes(idOpinion,peticion) VALUES (%s,%s)"""
+    valores=(idOpinion,notas)
+    cursor.execute(sql,valores)
+    newcon.commit()
+    cursor.close()
+    newcon.close()
+
