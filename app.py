@@ -14,7 +14,8 @@ def revisar_Usuario():
     if '@' in userid:
         isuser=f_checkusermail(userid)
         if(isuser[0]):
-            return render_template("index.html",session=isuser[1])
+            session=isuser[1]
+            return render_template("index.html",session=session)
     else:
         return render_template("login.html")
 
