@@ -23,7 +23,7 @@ def revisar_Usuario():
         isuser=f_checkusermail(userid)
         if(isuser[0]):
             session=isuser[1]
-            return render_template("index.html",session=session)
+            return render_template("index.html") #readd ,session=session into parenthesis, removed for testing
     else:
         return render_template("login.html")
 
