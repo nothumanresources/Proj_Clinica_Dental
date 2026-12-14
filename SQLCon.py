@@ -17,8 +17,8 @@ def f_con():
 def f_conRemote():
     con=mysql.connector.connect(
         host=os.getenv("DB_AIVEN_HOST"),
-        post=os.getenv("DB_AIVEN_PORT"),
-        database=os.getenv("DB_AIVEN_NAME")
+        post=int(os.getenv("DB_AIVEN_PORT")),
+        database=os.getenv("DB_AIVEN_NAME"),
         user=os.getenv("DB_AIVEN_USER"),
         password=os.getenv("DB_AIVEN_PASSWORD"),
         sslmode="require",
